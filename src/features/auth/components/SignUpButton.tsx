@@ -1,30 +1,28 @@
 "use client";
 
 import { useHexclaveApp } from "@hexclave/next";
-import { LogIn } from "lucide-react";
+import { UserPlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-interface GetStartedButtonProps {
+interface SignUpButtonProps {
   responsive?: boolean;
 }
 
-export function GetStartedButton({
-  responsive = false,
-}: GetStartedButtonProps) {
+export function SignUpButton({ responsive = false }: SignUpButtonProps) {
   const app = useHexclaveApp();
 
   return (
     <Button
       type="button"
-      onClick={() => app.redirectToSignIn()}
-      aria-label="Get Started"
+      onClick={() => app.redirectToSignUp()}
+      aria-label="Sign Up"
       className="w-full sm:w-auto"
     >
-      <LogIn className="size-4" aria-hidden="true" />
+      <UserPlus className="size-4" aria-hidden="true" />
 
       <span className={responsive ? "hidden md:inline" : undefined}>
-        Get Started
+        Sign Up
       </span>
     </Button>
   );
