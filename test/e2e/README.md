@@ -55,13 +55,15 @@ DATABASE_URL_UNPOOLED=  # direct/unpooled connection string
 
 Ball+ uses `DATABASE_URL` for runtime queries and `DATABASE_URL_UNPOOLED` for Drizzle migrations. Both URLs must refer to the same test database.
 
-Before a local E2E run, apply the current migrations:
+Before a local E2E run, apply the current migrations to the dedicated TEST database:
 
 ```bash
 npm run db:migrate
 ```
 
-The CI workflow runs migrations against the dedicated TEST database before Playwright. This implementation deliberately uses a permanent, isolated test database rather than creating/deleting Neon branches for every run. It does not require a Neon management API key.
+**Important:** Playwright loads `.env.test.local` from `playwright.config.ts`, but the Drizzle CLI loads `.env` through `dotenv/config`. Before running the migration command, make sure `DATABASE_URL_UNPOOLED` is set in your shell or temporarily points to the TEST database in `.env`. Do not run E2E migrations against development or production data.
+
+The CI workflow injects the TEST database URLs directly and runs migrations before Playwright. This implementation deliberately uses a permanent, isolated test database rather than creating/deleting Neon branches for every run. It does not require a Neon management API key.
 
 ### 3. Vercel Blob TEST store
 
