@@ -246,4 +246,4 @@ The latest validated run completed with **51 unit tests and all 9 Playwright tes
 
 Built by **[Antonio Poloni](https://antoniopolonijr.github.io/index.html)**.
 
-[GitHub](https://github.com/antoniopolonijr) · [LinkedIn](https://www.linkedin.com/in/antonio-poloni-jr/) · [Portfolio](https://antoniopolonijr.github.io/index.html)
+[GitHub](https://github.com/antoniopolonijr) · [LinkedIn](https://www.linkedin.com/in/antonio-br%C3%A1s-poloni-j%C3%BAnior-27148390/) · [Portfolio](https://antoniopolonijr.github.io/index.html)
