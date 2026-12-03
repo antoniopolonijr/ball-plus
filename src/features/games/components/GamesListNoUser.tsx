@@ -1,7 +1,9 @@
 import { Zap } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { GetStartedButton } from "@/features/auth/components/GetStartedButton";
+
+import { SignInButton } from "@/features/auth/components/SignInButton";
+import { SignUpButton } from "@/features/auth/components/SignUpButton";
 
 export default function GamesListNoUser() {
   return (
@@ -22,9 +24,10 @@ export default function GamesListNoUser() {
           Come back anytime and pick up where you left off.
         </p>
       </div>
-
-      <GetStartedButton />
-
+      <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
+        <SignInButton />
+        <SignUpButton />
+      </div>
       <p className="text-sm text-muted-foreground">
         Want to generate teams without creating an account?
       </p>
