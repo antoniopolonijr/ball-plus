@@ -19,7 +19,7 @@ This directory contains Playwright browser tests for real user journeys. Vitest 
 - Reload the game and verify the database restored the player, team, and generated result.
 - Delete the created game.
 - Sign in as a second test account and verify the first user's game is absent from its list and returns 404 when opened directly.
-- Upload and remove a private game cover when a dedicated Vercel Blob test token is configured.
+- Upload and remove a private game cover using a dedicated Vercel Blob TEST store. The token is optional for local runs but required in CI.
 
 ## Environment setup
 
@@ -138,9 +138,9 @@ Add these under **Repository → Settings → Secrets and variables → Actions*
 | `TEST_USER_PASSWORD` | Primary E2E account password |
 | `TEST_SECONDARY_USER_EMAIL` | Secondary E2E account email |
 | `TEST_SECONDARY_USER_PASSWORD` | Secondary E2E account password |
-| `TEST_BLOB_READ_WRITE_TOKEN` | Optional dedicated Blob TEST store token |
+| `TEST_BLOB_READ_WRITE_TOKEN` | Dedicated Blob TEST store token (required in CI) |
 
-The first eight secrets are required to enable authenticated E2E runs in CI. The Blob secret is optional; without it, only the cover upload test is skipped.
+All nine secrets are required by GitHub Actions CI. The Blob token remains optional for local E2E runs; without it, the cover upload test is skipped locally.
 
 The workflow maps the `TEST_*` secret names to the exact environment-variable names expected by Next.js, Hexclave, Drizzle, and Vercel Blob. No production secrets should be copied into this list.
 
